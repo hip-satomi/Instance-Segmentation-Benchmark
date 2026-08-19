@@ -1,0 +1,101 @@
+cff-version: 1.2.0
+title: EMSIG segmentation benchmark
+message: >-
+  If you use this software, please cite the journal article below.
+type: software
+license: MIT
+repository-code: "https://github.com/hip-satomi/Instance-Segmentation-Benchmark"
+authors:
+  - family-names: Friederich
+    given-names: Nils
+    affiliation: Karlsruhe Institute of Technology (KIT)
+preferred-citation:
+  type: article
+  title: >-
+    EAP4EMSIG - enhancing event-driven microscopy for microfluidic single-cell analysis
+  journal: at - Automatisierungstechnik
+  volume: 73
+  issue: 10
+  start: 808
+  end: 823
+  year: 2025
+  doi: 10.1515/auto-2025-0018
+  authors:
+    - family-names: Friederich
+      given-names: Nils
+    - family-names: Yamachui Sitcheu
+      given-names: Angelo Jovin
+    - family-names: Nassal
+      given-names: Annika
+    - family-names: Yildiz
+      given-names: Erenus
+    - family-names: Pesch
+      given-names: Matthias
+    - family-names: Beichter
+      given-names: Maximilian
+    - family-names: Scholtes
+      given-names: Lukas
+    - family-names: Akbaba
+      given-names: Bahar
+    - family-names: Lautenschlager
+      given-names: Thomas
+    - family-names: Neumann
+      given-names: Oliver
+    - family-names: Kohlheyer
+      given-names: Dietrich
+    - family-names: Scharr
+      given-names: Hanno
+    - family-names: Seiffarth
+      given-names: Johannes
+    - family-names: Nöh
+      given-names: Katharina
+    - family-names: Mikut
+      given-names: Ralf
+references:
+  - type: conference-paper
+    title: >-
+      EAP4EMSIG - Experiment Automation Pipeline for Event-Driven Microscopy to Smart
+      Microfluidic Single-Cells Analysis
+    collection-title: Proceedings 34. Workshop Computational Intelligence
+    year: 2024
+    doi: 10.5445/KSP/1000174544
+    url: "https://arxiv.org/abs/2411.05030"
+    authors:
+      - family-names: Friederich
+        given-names: Nils
+      - family-names: Yamachui Sitcheu
+        given-names: Angelo Jovin
+      - family-names: Nassal
+        given-names: Annika
+      - family-names: Pesch
+        given-names: Matthias
+      - family-names: Yildiz
+        given-names: Erenus
+      - family-names: Beichter
+        given-names: Maximilian
+      - family-names: Scholtes
+        given-names: Lukas
+      - family-names: Akbaba
+        given-names: Bahar
+      - family-names: Lautenschlager
+        given-names: Thomas
+      - family-names: Neumann
+        given-names: Oliver
+      - family-names: Kohlheyer
+        given-names: Dietrich
+      - family-names: Scharr
+        given-names: Hanno
+      - family-names: Seiffarth
+        given-names: Johannes
+      - family-names: Nöh
+        given-names: Katharina
+      - family-names: Mikut
+        given-names: Ralf
+  - type: data
+    title: >-
+      Tracking one-in-a-million: large-scale benchmark for microbial single-cell tracking
+    doi: 10.5281/zenodo.7260137
+    license: CC-BY-4.0
+    authors:
+      - family-names: Seiffarth
+        given-names: Johannes

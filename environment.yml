@@ -1,0 +1,58 @@
+# Environment for the whole benchmark: all eleven models run from this one environment.
+#
+# Derived from the environment the published runs were produced in. PyTorch is pinned to the
+# CUDA 11.8 build; TensorFlow (needed by StarDist) is installed WITHOUT its CUDA extras, so
+# StarDist runs on the CPU here while every other model uses the GPU -- see the README sections
+# "Environments" and "Metrics".
+name: eap4emsig
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10.14
+  - pip=24.2
+  # PyTorch stack (conda, so the CUDA runtime is resolved consistently)
+  - pytorch=2.4.0
+  - torchvision=0.19.0
+  - torchaudio=2.4.0
+  - pytorch-cuda=11.8
+  - pip:
+    # --- core numeric stack; numpy must stay < 2 for the compiled model packages ---
+    - numpy==1.26.4
+    - scipy==1.11.4
+    - scikit-image==0.24.0
+    - opencv-python==4.10.0.84
+    - matplotlib==3.9.2
+    - tifffile==2024.8.30
+    - tqdm==4.66.5
+    - natsort==8.4.0
+    # --- metrics used by the evaluation pipeline ---
+    - torchmetrics==1.4.0.post0
+    - faster-coco-eval==1.5.7
+    # --- transformer models: florence-2, 4m21, biomedparse ---
+    - transformers==4.44.2
+    - tokenizers==0.19.1
+    - huggingface_hub==0.24.6
+    - timm==0.9.7
+    - einops==0.8.0
+    # --- cpn ---
+    - celldetection==0.4.9
+    - albumentations==1.4.14
+    # --- cellpose and omnipose (separate top-level packages, they coexist) ---
+    # cellpose-omni is pinned to the newest release on PyPI. The environment the published runs
+    # came from carries a source install that self-reports 1.0.6, a version that exists neither
+    # on PyPI nor as an upstream tag; 0.9.1 accepts every argument pipeline/models/omipose.py
+    # passes, including affinity_seg.
+    - cellpose==3.1.0
+    - cellpose-omni==0.9.1
+    - omnipose==1.0.6
+    # --- stardist (TensorFlow, CPU-only build; see the header) ---
+    - tensorflow==2.17.0
+    - stardist==0.9.1
+    - csbdeep==0.8.0
+    # --- segment anything, sam 2 / 2.1, 4m-21 ---
+    - git+https://github.com/facebookresearch/segment-anything.git
+    - git+https://github.com/facebookresearch/segment-anything-2.git
+    - git+https://github.com/apple/ml-4m.git
